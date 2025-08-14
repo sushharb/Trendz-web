@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trendz Group – Where Fitness Meets Lifestyle</title>
+  <meta name="description" content="Trendz Group: Fitness, Physiotherapy, Boxing, Fitjuice Bar, and Pickleballz in North Bangalore. Energetic, professional, and health-focused multi-service brand." />
+  <meta name="keywords" content="Gym, Physiotherapy, Boxing, Juice Bar, Pickleball, North Bangalore, Fitness" />
+  <link rel="canonical" href="https://www.trendzgroup.example/" />
+  <meta property="og:title" content="Trendz Group – Where Fitness Meets Lifestyle" />
+  <meta property="og:description" content="Fitness • Physiotherapy • Boxing • Fitjuice Bar • Pickleballz" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=1200&auto=format&fit=crop" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    /* ===== CSS RESET + VARIABLES ===== */
+    ,::before,*::after{box-sizing:border-box}
+    html:focus-within{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;color:#111;background:#fff;line-height:1.5}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    :root{
+      --red:#e53935; /* brand energy */
+      --red-700:#c62828;
+      --black:#0f0f10;
+      --gray:#f5f7fb;
+      --dark:#121316;
+      --white:#ffffff;
+      --green:#2ecc71; /* Fitjuice accent */
+      --accent:#ff4d4f;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --shadow-strong:0 25px 50px rgba(0,0,0,.15);
+    }
+
+    /* ===== UTILITIES ===== */
+    .container{width:min(1200px, 92vw);margin-inline:auto}
+    .pill{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .8rem;border-radius:999px;background:rgba(229,57,53,.1);color:var(--red);font-weight:600;font-size:.85rem}
+    .grid{display:grid;gap:1.25rem}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--red);color:#fff;padding:.85rem 1.2rem;border-radius:14px;font-weight:700;border:0;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease;box-shadow:var(--shadow)}
+    .btn:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:0 12px 25px rgba(229,57,53,.35)}
+    .btn-outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.75)}
+    .btn.ghost{background:#fff;color:var(--red)}
+
+    /* ===== HEADER / NAV ===== */
+    header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eee}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .brand-logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--red),#ff6a88 60%,#ffd0d0);box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+    .brand-name{font-size:1.1rem;font-weight:900;letter-spacing:.3px}
+    .nav-links{display:flex;align-items:center;gap:1.25rem;font-weight:600}
+    .nav-links a{padding:.55rem .8rem;border-radius:10px}
+    .nav-links a:hover{background:#f2f3f6}
+    .menu-btn{display:none;background:transparent;border:0}
+
+    /* ===== HERO ===== */
+    .hero{position:relative;isolation:isolate;background:radial-gradient(1000px 500px at 10% 10%, #ffeaea, transparent 70%),
+            radial-gradient(800px 400px at 90% 20%, #e3fff1, transparent 70%),
+            linear-gradient(180deg,#fff, #f9fbff 60%, #fff)}
+    .hero-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:clamp(2rem,4vw,4rem) 0}
+    .hero h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:.6rem 0}
+    .hero p{font-size:1.05rem;color:#444}
+    .hero-art{aspect-ratio:1/1;border-radius:28px;background:
+      conic-gradient(from 180deg at 50% 50%, #ffb3b3, #ffdede, #e3fff1, #b2f7cf, #ffb3b3);
+      mask:radial-gradient(circle at 50% 50%, black 55%, transparent 56%),
+           linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude; box-shadow:var(--shadow-strong);
+      position:relative
+    }
+    .hero-badges{position:absolute;inset:12% auto auto 12%;display:grid;gap:.6rem}
+    .badge{background:#fff;border-radius:14px;padding:.6rem .8rem;box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:.55rem;font-weight:700}
+
+    /* ===== SERVICES ===== */
+    section{padding:clamp(2.2rem,5vw,4rem) 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
+    .section-head h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:0}
+    .cards{grid-template-columns:repeat(12,1fr)}
+    .card{grid-column:span 12;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:grid}
+    .card-media{position:relative;height:180px;overflow:hidden}
+    .tag{position:absolute;top:12px;left:12px;background:rgba(17,17,17,.8);color:#fff;padding:.35rem .6rem;border-radius:999px;font-size:.8rem}
+    .card-body{padding:1rem 1.1rem}
+    .card h3{margin:.2rem 0 .35rem;font-size:1.25rem}
+    .card p{color:#444}
+    .card-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+    .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-strong);transition:all .25s ease}
+
+    /* color accents for services */
+    .accent-fitness{--accent:var(--red)}
+    .accent-physio{--accent:#6c63ff}
+    .accent-boxing{--accent:#000}
+    .accent-juice{--accent:var(--green)}
+    .accent-pickle{--accent:#13c2c2}
+
+    .card-media::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(0,0,0,.25), transparent 40%)}
+
+    /* ===== ABOUT ===== */
+    .about{background:linear-gradient(180deg,#fff,#f7fafc)}
+    .about .features{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+    .feature{background:#fff;border-radius:16px;padding:1rem;box-shadow:var(--shadow);display:flex;gap:.8rem;align-items:flex-start}
+    .feature svg{flex:0 0 28px}
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials{background:#0f1114;color:#fff;border-radius:28px;padding:2rem;box-shadow:var(--shadow-strong)}
+    .marquee{display:flex;gap:1rem;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem}
+    .tcard{min-width:290px;scroll-snap-align:start;background:#161a1f;border:1px solid #232a32;border-radius:18px;padding:1rem}
+    .stars{color:#ffd166}
+
+    /* ===== GALLERY ===== */
+    .gallery-grid{grid-template-columns:repeat(12,1fr)}
+    .gallery-grid img{grid-column:span 6;border-radius:14px;box-shadow:var(--shadow)}
+
+    /* ===== CONTACT ===== */
+    .contact-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}
+    form{background:#fff;border-radius:18px;padding:1rem;box-shadow:var(--shadow)}
+    label{font-weight:700;font-size:.95rem}
+    input,select,textarea{width:100%;padding:.8rem;border:1px solid #e5e7eb;border-radius:12px;margin:.45rem 0 1rem;background:#fafafa}
+    textarea{min-height:120px}
+    .consent{display:flex;align-items:flex-start;gap:.6rem;font-size:.9rem;color:#444}
+    .map{border:0;width:100%;height:340px;border-radius:18px;box-shadow:var(--shadow)}
+
+    /* ===== FOOTER ===== */
+    footer{background:#0e0f12;color:#d7d9dc;padding:2.2rem 0;margin-top:2rem}
+    .foot{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem}
+    .social{display:flex;gap:.6rem}
+    .social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:#17191d;color:#fff}
+    .copyright{opacity:.8;font-size:.9rem;margin-top:.8rem}
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px){
+      .hero-wrap,.contact-wrap{grid-template-columns:1fr}
+      .gallery-grid img{grid-column:span 12}
+      .about .features{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .menu-btn{display:inline-flex}
+    }
+    @media (min-width: 700px){
+      .card{grid-template-columns:1fr}
+      .cards .card{grid-column:span 6}
+    }
+    @media (min-width: 1000px){
+      .cards .card{grid-column:span 4}
+    }
+
+    /* ===== A11Y: REDUCE MOTION ===== */
+    @media (prefers-reduced-motion: reduce){
+      .btn{transition:none}
+      .card:hover{transform:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER / NAV ===== -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="Trendz Group home">
+        <span class="brand-logo" aria-hidden="true"></span>
+        <span class="brand-name">Trendz Group</span>
+      </a>
+      <nav class="nav-links" aria-label="Main menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" aria-label="Open menu" id="menuBtn">
+        <!-- Hamburger Icon -->
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE MENU (rendered via JS) ===== -->
+  <div id="mobileMenu" hidden aria-hidden="true" style="position:fixed;inset:64px 0 auto 0;background:rgba(255,255,255,.98);backdrop-filter:blur(8px);border-bottom:1px solid #eee;">
+    <div class="container" style="padding:1rem 0;display:grid;gap:.6rem">
+      <a href="#home" class="mm">Home</a>
+      <a href="#about" class="mm">About</a>
+      <a href="#services" class="mm">Services</a>
+      <a href="#gallery" class="mm">Gallery</a>
+      <a href="#contact" class="mm">Contact</a>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <main id="home" class="hero">
+    <div class="container hero-wrap">
+      <div>
+        <span class="pill">Where Fitness Meets Lifestyle</span>
+        <h1>Energetic. Professional. Health‑Focused.</h1>
+        <p>Trendz Group brings together a modern <strong>gym</strong>, professional <strong>physiotherapy</strong>, high‑octane <strong>boxing</strong> coaching, a refreshing <strong>Fitjuice Bar</strong>, and North Bangalore’s first <strong>Pickleballz</strong> court—under one vibrant roof.</p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem">
+          <a class="btn" href="#services" aria-label="Explore services">Explore Services
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-outline" href="#contact" aria-label="Join now">Join Now</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-badges">
+          <span class="badge">24×7 Access</span>
+          <span class="badge">Certified Trainers</span>
+          <span class="badge">Doctor‑Led Physio</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>About Trendz Group</h2>
+        <a href="#contact" class="btn ghost">Book a Free Trial</a>
+      </div>
+      <p>We are a multi‑service health & lifestyle destination based in North Bangalore. Our mission is to empower every member with science‑backed training, accessible care, and a community that celebrates progress.</p>
+      <div class="features">
+        <div class="feature"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0Z" stroke="#e53935" stroke-width="2"/><path d="M7 13l3 3 7-7" stroke="#e53935" stroke-width="2" stroke-linecap="round"/></svg><div><strong>Holistic Approach</strong><br><span>Training + Recovery + Nutrition + Play</span></div></div>
+        <div class="feature"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18M6 6v12a3 3 0 003 3h6a3 3 0 003-3V6" stroke="#e53935" stroke-width="2"/><path d="M9 6V4a3 3 0 013-3v0a3 3 0 013 3v2" stroke="#e53935" stroke-width="2"/></svg><div><strong>Certified Experts</strong><br><span>Trainers, physiotherapists, and coaches with credentials.</span></div></div>
+        <div class="feature"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z" stroke="#e53935" stroke-width="2"/><path d="M7 12h10" stroke="#e53935" stroke-width="2" stroke-linecap="round"/></svg><div><strong>Flexible Memberships</strong><br><span>Day passes, monthly plans, and family bundles.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Our Core Services</h2>
+        <p style="margin:0;color:#444">Each service has a dedicated section with details & CTAs.</p>
+      </div>
+      <div class="grid cards">
+        <!-- Trendz Fitness -->
+        <article class="card accent-fitness" id="fitness">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1600&auto=format&fit=crop" alt="Modern gym with equipment" />
+            <span class="tag">Trendz Fitness</span>
+          </div>
+          <div class="card-body">
+            <h3>Trendz Fitness</h3>
+            <p>A modern gym with premium equipment, custom programs, and certified trainers who care about your form and progress.</p>
+            <div class="card-actions">
+              <a class="btn" href="#contact" data-service="Trendz Fitness">Join Now</a>
+              <button class="btn" style="background:var(--black)" data-open="fitness-more">Know More</button>
+              <a class="btn" style="background:#fff;color:var(--red);border:2px solid var(--red)" href="#contact" data-service="Trendz Fitness Free Trial">Book a Free Trial</a>
+            </div>
+          </div>
+        </article>
+        <!-- Physiotherapy -->
+        <article class="card accent-physio" id="physio">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1616077168079-7e09a6772b09?q=80&w=1600&auto=format&fit=crop" alt="Physiotherapy session" />
+            <span class="tag">Trendz Physiotherapy</span>
+          </div>
+          <div class="card-body">
+            <h3>Trendz Physiotherapy</h3>
+            <p>Doctor‑led physiotherapy for pain management, rehab, posture correction, and performance recovery.</p>
+            <div class="card-actions">
+              <a class="btn" href="#contact" data-service="Trendz Physiotherapy">Book Consultation</a>
+              <button class="btn" style="background:#6c63ff" data-open="physio-more">Know More</button>
+            </div>
+          </div>
+        </article>
+        <!-- Boxing -->
+        <article class="card accent-boxing" id="boxing">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1534367610401-9f8a4f60d2af?q=80&w=1600&auto=format&fit=crop" alt="Boxing training" />
+            <span class="tag">Trendz Boxing</span>
+          </div>
+          <div class="card-body">
+            <h3>Trendz Boxing</h3>
+            <p>High‑energy boxing and self‑defense programs for all levels. Build speed, strength, and confidence.</p>
+            <div class="card-actions">
+              <a class="btn" href="#contact" data-service="Trendz Boxing">Join Now</a>
+              <button class="btn" style="background:#000" data-open="boxing-more">Know More</button>
+              <a class="btn" style="background:#fff;color:#000;border:2px solid #000" href="#contact" data-service="Boxing Free Trial">Book a Free Trial</a>
+            </div>
+          </div>
+        </article>
+        <!-- Fitjuice Bar -->
+        <article class="card accent-juice" id="fitjuice">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1600&auto=format&fit=crop" alt="Healthy juice bar" />
+            <span class="tag" style="background:rgba(46,204,113,.95)">Trendz Fitjuice Bar</span>
+          </div>
+          <div class="card-body">
+            <h3>Trendz Fitjuice Bar</h3>
+            <p>Fuel up with smoothies, protein shakes, and fresh cold‑pressed juices, crafted to complement your goals.</p>
+            <div class="card-actions">
+              <button class="btn" style="background:var(--green)" data-open="juice-more">Menu & Combos</button>
+              <a class="btn" href="#contact" data-service="Fitjuice Preorder" style="background:#fff;color:var(--green);border:2px solid var(--green)">Pre‑Order</a>
+            </div>
+          </div>
+        </article>
+        <!-- Pickleballz -->
+        <article class="card accent-pickle" id="pickleballz">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1611599537397-0b8b71bd0d8e?q=80&w=1600&auto=format&fit=crop" alt="Pickleball court" />
+            <span class="tag" style="background:#08979c">Pickleballz</span>
+          </div>
+          <div class="card-body">
+            <h3>Pickleballz</h3>
+            <p>North Bangalore’s first pickleball court for fun rallies and competitive match‑play. Coaching & league nights available.</p>
+            <div class="card-actions">
+              <a class="btn" href="#contact" data-service="Pickleballz Court Booking">Book a Court</a>
+              <button class="btn" style="background:#13c2c2" data-open="pickle-more">Know More</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section>
+    <div class="container testimonials">
+      <div class="section-head" style="margin-bottom:1rem">
+        <h2>What Members Say</h2>
+        <div class="stars" aria-label="Average rating 4.9 out of 5">★★★★★ 4.9</div>
+      </div>
+      <div class="marquee" aria-live="polite">
+        <figure class="tcard"><blockquote>“The trainers actually fix your form. I hit my first 10 pull‑ups here!”</blockquote><figcaption>— Rohan • Software Engineer</figcaption></figure>
+        <figure class="tcard"><blockquote>“Doctor‑led physio helped my knee recovery. I’m back to running.”</blockquote><figcaption>— Aditi • Marathoner</figcaption></figure>
+        <figure class="tcard"><blockquote>“Boxing classes are electric. Killer workouts, great community.”</blockquote><figcaption>— Kabir • Student</figcaption></figure>
+        <figure class="tcard"><blockquote>“Love the green smoothies post‑lift. Tastes great, feels clean.”</blockquote><figcaption>— Sana • Designer</figcaption></figure>
+        <figure class="tcard"><blockquote>“Pickleballz leagues are super fun. Weekends sorted.”</blockquote><figcaption>— Vikram • Entrepreneur</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <h2>Gallery</h2>
+        <p style="margin:0;color:#444">A glimpse of the energy at Trendz Group.</p>
+      </div>
+      <div class="grid gallery-grid">
+        <img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?q=80&w=1200&auto=format&fit=crop" alt="Gym floor and racks" />
+        <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1200&auto=format&fit=crop" alt="Trainer spotting a lift" />
+        <img src="https://images.unsplash.com/photo-1578926374607-47ed3e87f26c?q=80&w=1200&auto=format&fit=crop" alt="Physiotherapy assessment" />
+        <img src="https://images.unsplash.com/photo-1591493045866-95b84e20dc3f?q=80&w=1200&auto=format&fit=crop" alt="Boxing class in action" />
+        <img src="https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&w=1200&auto=format&fit=crop" alt="Smoothies and juices" />
+        <img src="https://images.unsplash.com/photo-1587080413959-06b859fb107a?q=80&w=1200&auto=format&fit=crop" alt="Pickleball game" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact & Location</h2>
+        <p style="margin:0;color:#444">Have questions? Book a free trial or say hello.</p>
+      </div>
+      <div class="contact-wrap">
+        <form id="contactForm" aria-label="Contact form">
+          <input type="hidden" name="service" id="serviceField" value="General" />
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem">
+            <div><label for="name">Full Name</label><input id="name" name="name" required placeholder="Your name" /></div>
+            <div><label for="phone">Phone</label><input id="phone" name="phone" required placeholder=" +91‑98765‑43210" /></div>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem">
+            <div><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@email.com" /></div>
+            <div>
+              <label for="choose">Interested In</label>
+              <select id="choose" name="choose">
+                <option>Trendz Fitness</option>
+                <option>Trendz Physiotherapy</option>
+                <option>Trendz Boxing</option>
+                <option>Trendz Fitjuice Bar</option>
+                <option>Pickleballz</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us your goals or preferred time..." ></textarea>
+          </div>
+          <label class="consent"><input type="checkbox" required aria-required="true" style="margin-top:.25rem"/> I agree to be contacted via phone/WhatsApp.</label>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem">
+            <button class="btn" type="submit">Send Inquiry</button>
+            <a class="btn btn-outline" href="tel:+919999999999">Call Us</a>
+          </div>
+          <p id="formNote" role="status" style="margin:.8rem 0 0;color:#2e7d32;display:none">Thanks! Your message has been recorded. We'll get back shortly.</p>
+        </form>
+        <div>
+          <iframe class="map" title="Map to Trendz Group" loading="lazy" allowfullscreen src="https://www.google.com/maps?q=North%20Bangalore%20India&output=embed"></iframe>
+          <div style="margin-top:.6rem">
+            <strong>Address:</strong> North Bangalore (exact location to be updated)<br/>
+            <strong>Email:</strong> hello@trendzgroup.in
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container foot">
+      <div>
+        <div class="brand" style="margin-bottom:.6rem">
+          <span class="brand-logo" aria-hidden="true"></span>
+          <span class="brand-name" style="color:#fff">Trendz Group</span>
+        </div>
+        <p style="margin:0;opacity:.9">Fitness • Physiotherapy • Boxing • Fitjuice Bar • Pickleballz</p>
+        <div class="copyright">©️ <span id="year"></span> Trendz Group. All rights reserved.</div>
+      </div>
+      <div>
+        <div style="font-weight:800;margin-bottom:.4rem">Follow us</div>
+        <div class="social">
+          <a aria-label="Instagram" href="#" rel="noopener" target="_blank">
+            <!-- Instagram icon -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/></svg>
+          </a>
+          <a aria-label="Facebook" href="#" rel="noopener" target="_blank">
+            <!-- Facebook icon -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M13 10h3V7h-3c-1.657 0-3 1.343-3 3v11h3v-7h3l1-3h-4V9c0-.552.448-1 1-1Z" fill="#fff"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODALS (Know More) ===== -->
+  <dialog id="fitness-more" style="border:0;border-radius:18px;max-width:720px;width:90vw;padding:0;box-shadow:var(--shadow-strong)">
+    <div style="padding:1.2rem" class="container">
+      <h3>Trendz Fitness — Details</h3>
+      <p>Strength zone • Cardio suite • Functional turf • Free weight area • Personal training • Small‑group classes • In‑body assessments.</p>
+      <ul>
+        <li>Open 5:30 AM – 11:00 PM</li>
+        <li>Monthly, quarterly, and annual plans</li>
+        <li>Family & corporate bundles</li>
+      </ul>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn" href="#contact" data-service="Trendz Fitness">Join Now</a><button class="btn" onclick="this.closest('dialog').close()">Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="physio-more" style="border:0;border-radius:18px;max-width:680px;width:90vw;padding:0;box-shadow:var(--shadow-strong)">
+    <div style="padding:1.2rem" class="container">
+      <h3>Trendz Physiotherapy — Details</h3>
+      <p>Musculoskeletal, sports injuries, post‑operative rehab, manual therapy, dry needling, kinesio taping, and exercise prescription.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn" href="#contact" data-service="Trendz Physiotherapy">Book Consultation</a><button class="btn" onclick="this.closest('dialog').close()">Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="boxing-more" style="border:0;border-radius:18px;max-width:680px;width:90vw;padding:0;box-shadow:var(--shadow-strong)">
+    <div style="padding:1.2rem" class="container">
+      <h3>Trendz Boxing — Details</h3>
+      <p>Beginner to advanced classes focusing on technique, footwork, padwork, and conditioning. Protective gear available on site.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn" href="#contact" data-service="Trendz Boxing">Join Now</a><button class="btn" onclick="this.closest('dialog').close()">Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="juice-more" style="border:0;border-radius:18px;max-width:680px;width:90vw;padding:0;box-shadow:var(--shadow-strong)">
+    <div style="padding:1.2rem" class="container">
+      <h3>Fitjuice Bar — Menu Highlights</h3>
+      <ul>
+        <li>Green Power (spinach, apple, ginger)</li>
+        <li>Berry Builder (whey, berries, almond milk)</li>
+        <li>Mango Lassi Protein (seasonal)</li>
+        <li>Cold‑pressed detox shots</li>
+      </ul>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn" href="#contact" data-service="Fitjuice Preorder">Pre‑Order</a><button class="btn" onclick="this.closest('dialog').close()">Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="pickle-more" style="border:0;border-radius:18px;max-width:680px;width:90vw;padding:0;box-shadow:var(--shadow-strong)">
+    <div style="padding:1.2rem" class="container">
+      <h3>Pickleballz — Details</h3>
+      <p>Book hourly courts, sign up for coaching batches, and join weekend mixers and mini‑leagues. Paddles available for rent.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn" href="#contact" data-service="Pickleballz Court Booking">Book a Court</a><button class="btn" onclick="this.closest('dialog').close()">Close</button></div>
+    </div>
+  </dialog>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click',()=>{
+      const isHidden = mobileMenu.hasAttribute('hidden');
+      mobileMenu.toggleAttribute('hidden');
+      mobileMenu.setAttribute('aria-hidden', String(!isHidden));
+    });
+    mobileMenu?.addEventListener('click', e=>{ if(e.target.matches('a')) mobileMenu.setAttribute('hidden',''); });
+
+    // open/close modals
+    document.addEventListener('click', (e)=>{
+      const openBtn = e.target.closest('[data-open]');
+      if(openBtn){ const id = openBtn.getAttribute('data-open'); const dlg = document.getElementById(id); dlg?.showModal?.(); }
+      const svcBtn = e.target.closest('[data-service]');
+      if(svcBtn){
+        const service = svcBtn.getAttribute('data-service');
+        const sel = document.getElementById('choose');
+        const hidden = document.getElementById('serviceField');
+        hidden.value = service || 'General';
+        const map = {
+          'Trendz Fitness':'Trendz Fitness',
+          'Trendz Physiotherapy':'Trendz Physiotherapy',
+          'Trendz Boxing':'Trendz Boxing',
+          'Fitjuice Preorder':'Trendz Fitjuice Bar',
+          'Pickleballz Court Booking':'Pickleballz'
+        };
+        if(sel && service){ sel.value = map[service] || sel.value; }
+        document.getElementById('contact')?.scrollIntoView({behavior:'smooth'});
+      }
+    });
+
+    // simple form handler (demo)
+    const form = document.getElementById('contactForm');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // TODO: connect to your backend or Formspree endpoint
+      document.getElementById('formNote').style.display='block';
+      form.reset();
+    });
+  </script>
+
+  <!-- ===== JSON-LD (SEO) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Trendz Group",
+    "url": "https://www.trendzgroup.example/",
+    "logo": "https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=400&auto=format&fit=crop",
+    "sameAs": [
+      "https://www.instagram.com/trendzgroup",
+      "https://www.facebook.com/trendzgroup"
+    ],
+    "areaServed": "North Bangalore, India",
+    "subOrganization": [
+      {"@type":"HealthClub","name":"Trendz Fitness"},
+      {"@type":"MedicalClinic","name":"Trendz Physiotherapy"},
+      {"@type":"SportsClub","name":"Trendz Boxing"},
+      {"@type":"Store","name":"Trendz Fitjuice Bar"},
+      {"@type":"SportsActivityLocation","name":"Pickleballz"}
+    ]
+  }
+  </script>
+</body>
+</html>
